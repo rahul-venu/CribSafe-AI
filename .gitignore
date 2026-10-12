@@ -1,0 +1,61 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment (uv)
+.venv/
+env/
+venv/
+
+# Environment secrets & API keys
+.env
+.env.local
+
+# Preserve empty directory structure (only commit .gitkeep)
+models/*
+!models/.gitkeep
+
+known-faces/*
+!known-faces/.gitkeep
+
+test-videos/*
+!test-videos/.gitkeep
+
+# Global model weights & checkpoint exclusions
+*.pt
+*.onnx
+*.engine
+weights/
+
+# Global video format exclusions
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Training logs, artifacts, and YOLO runs
+runs/
+cribsafe_runs/
+*.log
+*.csv
+.cache/
+
+# Datasets and archives
+datasets/
+merged_dataset/
+*.zip
+*.tar
+*.gz
+
+# Operating System temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/

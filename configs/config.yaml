@@ -1,0 +1,37 @@
+source: 0
+
+
+models:
+  pose_weights: models/yolo11s-pose.pt
+  hazard_weights: "models/yolo11s-unified-hazards-v2.pt"
+  confidence_threshold: 0.35
+  device: cuda:0
+
+
+cradle_zone:
+- - 132
+  - 219
+- - 365
+  - 214
+- - 381
+  - 334
+- - 129
+  - 333
+
+
+timing:
+  sleep_inactivity_duration: 10.0
+  wake_movement_duration: 2.0
+  edge_proximity_cooldown: 5.0
+  fall_alert_persistence: 1.0
+
+
+faces:
+  known_dir: known_faces
+  match_threshold: 0.55
+
+  
+alerts:
+  telegram_enabled: false
+  bot_token: ''
+  chat_id: ''
