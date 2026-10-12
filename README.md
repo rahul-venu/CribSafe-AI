@@ -109,38 +109,36 @@ The unified hazard detector was trained on **26,467 multi-source indoor images**
 ## Directory Layout
 
 ```text
-
 CribSafe-AI/
-├── assets/                            # Benchmark plots, evaluation charts & architecture diagrams
+├── assets/                            # Evaluation plots and architecture diagrams
 ├── configs/
-│   └── config.yaml                    # Central runtime hyperparameters, model paths & spatial ROI coordinates
+│   └── config.yaml                    # Hyperparameters, model paths & ROI coordinates
 │
-├── known-faces/                       # Enrolled caregiver portraits for biometric facial recognition (ignored by git)
-├── notebooks/                         # Colab/Kaggle training workflows, dataset mergers & fine-tuning pipelines
-├── test-videos/                       # Pre-recorded video footage for local scenario testing (ignored by git)
-├── models/                            # Deep learning checkpoints (excluded from git, downloaded separately)
-│   ├── yolo11s-pose.pt                # 17-keypoint infant pose estimation backbone
-│   └── yolo11s_unified_hazards_v2.pt  # Fine-tuned 17-class unified hazard perception model
+├── known-faces/                       # Caregiver portraits for facial recognition (git ignored)
+├── notebooks/                         # Training workflows & dataset mergers
+├── test-videos/                       # Video footage for scenario testing (git ignored)
+├── models/                            # Model checkpoints (git ignored, downloaded separately)
+│   ├── yolo11s-pose.pt                # Infant pose estimation backbone
+│   └── yolo11s_unified_hazards_v2.pt  # 17-class hazard perception model
 │
 ├── src/                               # Modular application source code
-│   ├── __init__.py                    # Python package initializer
-│   ├── audio_monitor.py               # Non-blocking FFT spectral analysis & cadence-based infant cry detector
-│   ├── camera.py                      # Non-blocking threaded OpenCV video capture engine
-│   ├── config.py                      # Strict Pydantic/dataclass configuration loader with .env support
-│   ├── detector.py                    # Dual-engine YOLO11s inference wrapper (Pose + Unified Hazards)
-│   ├── face_engine.py                 # Asynchronous Inception-ResNet facial embedding & caregiver verification
-│   ├── impact_detector.py             # Kinematic velocity vectoring & cradle rail impact collision engine
-│   ├── notifier.py                    # Asynchronous multipart HTTP alert dispatcher with photo snapshots
-│   ├── state_machine.py               # Hierarchical priority state machine with temporal debouncing
-│   ├── suffocation_detector.py        # Facial occlusion, blanket coverage & prone sleep monitor
-│   └── tracker_zones.py               # 2D Point-in-Polygon geofencing & scale-adaptive hazard proximity
+│   ├── __init__.py                    # Package initializer
+│   ├── audio_monitor.py               # FFT spectral analysis & infant cry detector
+│   ├── camera.py                      # Threaded OpenCV video capture engine
+│   ├── config.py                      # Pydantic configuration loader with .env support
+│   ├── detector.py                    # Dual-engine YOLO11s inference wrapper
+│   ├── face_engine.py                 # ResNet facial embedding & caregiver verification
+│   ├── impact_detector.py             # Velocity vectoring & rail impact collision engine
+│   ├── notifier.py                    # Alert dispatcher with photo snapshots
+│   ├── state_machine.py               # Priority state machine with temporal debouncing
+│   ├── suffocation_detector.py        # Occlusion, blanket coverage & prone sleep monitor
+│   └── tracker_zones.py               # 2D Point-in-Polygon hazard geofencing
 │
-├── calibrate_crib.py                  # 4-click interactive GUI tool to define crib safe boundary polygon
-├── main.py                            # Primary execution pipeline orchestrator & real-time telemetry HUD
-├── pyproject.toml                     # Native uv package manifest, build system & CUDA index definitions
-├── .env.example                       # Secret configuration template for Telegram Bot API credentials
-└── .gitignore                         # Git tracking exclusion rules (weights, caches, secrets, media)
-
+├── calibrate_crib.py                  # Interactive GUI tool to define safe boundary polygon
+├── main.py                            # Main execution pipeline & telemetry HUD
+├── pyproject.toml                     # uv package manifest & project dependencies
+├── .env.example                       # Configuration template for API credentials
+└── .gitignore                         # Git tracking exclusion rules
 ```
 ---
 
