@@ -4,7 +4,7 @@ source: 0
 models:
   pose_weights: models/yolo11s-pose.pt
   hazard_weights: "models/yolo11s-unified-hazards-v2.pt"
-  confidence_threshold: 0.35
+  confidence_threshold: 0.45
   device: cuda:0
 
 
