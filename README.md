@@ -11,6 +11,16 @@
 
 ---
 
+## Visual Detection Previews
+
+Below are visual validation batch predictions generated on unseen test images by the fine-tuned **YOLO11s Unified Hazard Model**:
+
+<p align="center">
+  <img src="assets/val_batch0_pred.jpg" width="95%" alt="YOLO11s Hazard Model Detection Previews" />
+</p>
+
+---
+
 ## System Architecture
 
 ```
@@ -97,11 +107,11 @@ The unified hazard detector was trained on **26,467 multi-source indoor images**
 | **Heavy Tools** | `hammer` | 497 | 84.8% | 79.6% | **88.7%** | 75.6% |
 | | `gasoline-can` | 51 | 91.2% | 92.2% | **96.3%** | 88.6% |
 
-### Evaluation Artifacts
+### Evaluation Metrics Curves
 
 <p align="center">
-  <img src="assets/confusion_matrix.png" width="48%" alt="Confusion Matrix" />
-  <img src="assets/results.png" width="48%" alt="Training Metrics Curves" />
+<img src="assets/BoxPR_curve.png" width="48%" alt="Precision-Recall Curve" />
+<img src="assets/confusion_matrix_normalized.png" width="48%" alt="Normalized Confusion Matrix" />
 </p>
 
 ---
